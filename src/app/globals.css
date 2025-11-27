@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+/* Base token variables - these are defaults that get overridden by the theme studio */
+:root {
+	/* Colors */
+	--color-gray-50: #fafafa;
+	--color-gray-100: #f5f5f5;
+	--color-gray-200: #e5e5e5;
+	--color-gray-300: #d4d4d4;
+	--color-gray-400: #a3a3a3;
+	--color-gray-500: #737373;
+	--color-gray-600: #525252;
+	--color-gray-700: #404040;
+	--color-gray-800: #262626;
+	--color-gray-900: #171717;
+	--color-gray-950: #0a0a0a;
+
+	--color-blue-50: #eff6ff;
+	--color-blue-100: #dbeafe;
+	--color-blue-200: #bfdbfe;
+	--color-blue-300: #93c5fd;
+	--color-blue-400: #60a5fa;
+	--color-blue-500: #3b82f6;
+	--color-blue-600: #2563eb;
+	--color-blue-700: #1d4ed8;
+	--color-blue-800: #1e40af;
+	--color-blue-900: #1e3a8a;
+	--color-blue-950: #172554;
+
+	--color-green-50: #f0fdf4;
+	--color-green-100: #dcfce7;
+	--color-green-200: #bbf7d0;
+	--color-green-300: #86efac;
+	--color-green-400: #4ade80;
+	--color-green-500: #22c55e;
+	--color-green-600: #16a34a;
+	--color-green-700: #15803d;
+	--color-green-800: #166534;
+	--color-green-900: #14532d;
+	--color-green-950: #052e16;
+
+	--color-red-50: #fef2f2;
+	--color-red-100: #fee2e2;
+	--color-red-200: #fecaca;
+	--color-red-300: #fca5a5;
+	--color-red-400: #f87171;
+	--color-red-500: #ef4444;
+	--color-red-600: #dc2626;
+	--color-red-700: #b91c1c;
+	--color-red-800: #991b1b;
+	--color-red-900: #7f1d1d;
+	--color-red-950: #450a0a;
+
+	--color-yellow-50: #fefce8;
+	--color-yellow-100: #fef9c3;
+	--color-yellow-200: #fef08a;
+	--color-yellow-300: #fde047;
+	--color-yellow-400: #facc15;
+	--color-yellow-500: #eab308;
+	--color-yellow-600: #ca8a04;
+	--color-yellow-700: #a16207;
+	--color-yellow-800: #854d0e;
+	--color-yellow-900: #713f12;
+	--color-yellow-950: #422006;
+
+	--color-white: #ffffff;
+	--color-black: #000000;
+
+	/* Semantic colors */
+	--color-brand-primary: var(--color-blue-600);
+	--color-brand-primary-hover: var(--color-blue-700);
+	--color-brand-primary-active: var(--color-blue-800);
+
+	--color-ui-background: var(--color-white);
+	--color-ui-background-subtle: var(--color-gray-50);
+	--color-ui-background-muted: var(--color-gray-100);
+	--color-ui-surface: var(--color-white);
+	--color-ui-border: var(--color-gray-200);
+	--color-ui-border-strong: var(--color-gray-300);
+
+	--color-text-primary: var(--color-gray-900);
+	--color-text-secondary: var(--color-gray-600);
+	--color-text-tertiary: var(--color-gray-500);
+	--color-text-disabled: var(--color-gray-400);
+	--color-text-inverse: var(--color-white);
+	--color-text-link: var(--color-blue-600);
+	--color-text-link-hover: var(--color-blue-700);
+
+	--color-status-success: var(--color-green-600);
+	--color-status-success-bg: var(--color-green-50);
+	--color-status-error: var(--color-red-600);
+	--color-status-error-bg: var(--color-red-50);
+	--color-status-warning: var(--color-yellow-600);
+	--color-status-warning-bg: var(--color-yellow-50);
+	--color-status-info: var(--color-blue-600);
+	--color-status-info-bg: var(--color-blue-50);
+
+	/* Typography - Primitive font stacks */
+	--font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+	--font-mono: "JetBrains Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+
+	/* Typography - Semantic font families */
+	--font-heading: var(--font-sans);
+	--font-body: var(--font-sans);
+	--font-ui: var(--font-sans);
+
+	/* Typography - Primitive sizes */
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 1.875rem;
+	--text-4xl: 2.25rem;
+	--text-5xl: 3rem;
+	--text-6xl: 3.75rem;
+
+	/* Typography - Semantic sizes */
+	--text-heading-1: var(--text-5xl);
+	--text-heading-2: var(--text-3xl);
+	--text-heading-3: var(--text-xl);
+	--text-heading-4: var(--text-lg);
+	--text-body: var(--text-base);
+	--text-body-lg: var(--text-lg);
+	--text-body-sm: var(--text-sm);
+	--text-ui: var(--text-sm);
+	--text-ui-sm: var(--text-xs);
+
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	--leading-none: 1;
+	--leading-tight: 1.25;
+	--leading-snug: 1.375;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.625;
+	--leading-loose: 2;
+
+	/* Spacing - Base unit */
+	--spacing: 4px; /* Base spacing unit for Tailwind v4 */
+
+	/* Spacing - Primitive scale */
+	--spacing-0: 0px;
+	--spacing-1: 4px;
+	--spacing-2: 8px;
+	--spacing-3: 12px;
+	--spacing-4: 16px;
+	--spacing-5: 20px;
+	--spacing-6: 24px;
+	--spacing-8: 32px;
+	--spacing-10: 40px;
+	--spacing-12: 48px;
+	--spacing-16: 64px;
+	--spacing-20: 80px;
+	--spacing-24: 96px;
+
+	/* Spacing - Semantic UI spacing */
+	--spacing-ui-xs: var(--spacing-1);
+	--spacing-ui-sm: var(--spacing-2);
+	--spacing-ui-md: var(--spacing-4);
+	--spacing-ui-lg: var(--spacing-6);
+	--spacing-ui-xl: var(--spacing-8);
+
+	/* Spacing - Semantic section/layout spacing */
+	--spacing-section-sm: var(--spacing-12);
+	--spacing-section-md: var(--spacing-16);
+	--spacing-section-lg: var(--spacing-24);
+
+	/* Spacing - Semantic gap spacing */
+	--spacing-gap-xs: var(--spacing-1);
+	--spacing-gap-sm: var(--spacing-2);
+	--spacing-gap-md: var(--spacing-4);
+	--spacing-gap-lg: var(--spacing-8);
+
+	/* Border radius */
+	--radius-none: 0px;
+	--radius-sm: 0.125rem;
+	--radius: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 1rem;
+	--radius-3xl: 1.5rem;
+	--radius-full: 9999px;
+
+	/* Shadows */
+	--shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+	--shadow-base: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+	--shadow-md: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+	--shadow-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+	--shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+	--shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Tailwind theme registration */
+@theme inline {
+	/* Spacing base unit - Tailwind v4 uses calc(var(--spacing) * N) */
+	--spacing: var(--spacing);
+
+	/* Semantic spacing - UI elements */
+	--spacing-ui-xs: var(--spacing-ui-xs);
+	--spacing-ui-sm: var(--spacing-ui-sm);
+	--spacing-ui-md: var(--spacing-ui-md);
+	--spacing-ui-lg: var(--spacing-ui-lg);
+	--spacing-ui-xl: var(--spacing-ui-xl);
+
+	/* Semantic spacing - Sections */
+	--spacing-section-sm: var(--spacing-section-sm);
+	--spacing-section-md: var(--spacing-section-md);
+	--spacing-section-lg: var(--spacing-section-lg);
+
+	/* Semantic spacing - Gaps */
+	--spacing-gap-xs: var(--spacing-gap-xs);
+	--spacing-gap-sm: var(--spacing-gap-sm);
+	--spacing-gap-md: var(--spacing-gap-md);
+	--spacing-gap-lg: var(--spacing-gap-lg);
+
+	--color-background: var(--color-ui-background);
+	--color-foreground: var(--color-text-primary);
+
+	/* Colors - Brand */
+	--color-brand-primary: var(--color-brand-primary);
+	--color-brand-primary-hover: var(--color-brand-primary-hover);
+	--color-brand-primary-active: var(--color-brand-primary-active);
+
+	/* Colors - UI */
+	--color-ui-background: var(--color-ui-background);
+	--color-ui-background-subtle: var(--color-ui-background-subtle);
+	--color-ui-background-muted: var(--color-ui-background-muted);
+	--color-ui-surface: var(--color-ui-surface);
+	--color-ui-border: var(--color-ui-border);
+	--color-ui-border-strong: var(--color-ui-border-strong);
+
+	/* Colors - Text */
+	--color-text-primary: var(--color-text-primary);
+	--color-text-secondary: var(--color-text-secondary);
+	--color-text-tertiary: var(--color-text-tertiary);
+	--color-text-inverse: var(--color-text-inverse);
+	--color-text-link: var(--color-text-link);
+
+	/* Colors - Status */
+	--color-status-success: var(--color-status-success);
+	--color-status-success-bg: var(--color-status-success-bg);
+	--color-status-error: var(--color-status-error);
+	--color-status-error-bg: var(--color-status-error-bg);
+	--color-status-warning: var(--color-status-warning);
+	--color-status-warning-bg: var(--color-status-warning-bg);
+	--color-status-info: var(--color-status-info);
+	--color-status-info-bg: var(--color-status-info-bg);
+
+	/* Colors - Primitives (for direct access) */
+	--color-white: var(--color-white);
+	--color-black: var(--color-black);
+
+	/* Fonts - Semantic */
+	--font-heading: var(--font-heading);
+	--font-body: var(--font-body);
+	--font-ui: var(--font-ui);
+
+	/* Fonts - Primitives */
+	--font-sans: var(--font-sans);
+	--font-serif: var(--font-serif);
+	--font-mono: var(--font-mono);
+
+	/* Text sizes - Semantic */
+	--text-heading-1: var(--text-heading-1);
+	--text-heading-2: var(--text-heading-2);
+	--text-heading-3: var(--text-heading-3);
+	--text-heading-4: var(--text-heading-4);
+	--text-body: var(--text-body);
+	--text-body-lg: var(--text-body-lg);
+	--text-body-sm: var(--text-body-sm);
+	--text-ui: var(--text-ui);
+	--text-ui-sm: var(--text-ui-sm);
+
+	/* Line heights */
+	--leading-tight: var(--leading-tight);
+	--leading-normal: var(--leading-normal);
+	--leading-relaxed: var(--leading-relaxed);
+
+	/* Radius */
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-xl: var(--radius-xl);
+
+	/* Shadows */
+	--shadow-sm: var(--shadow-sm);
+	--shadow-md: var(--shadow-md);
+	--shadow-lg: var(--shadow-lg);
+}
+
+body {
+	background: var(--color-ui-background);
+	color: var(--color-text-primary);
+	font-family: var(--font-body);
+}
+
+/* Button Component Styles */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 500;
+	border-radius: var(--button-radius, var(--radius-md));
+	transition: var(--button-transition, all 150ms ease);
+	cursor: pointer;
+}
+
+/* Button Sizes */
+.btn-sm {
+	padding: var(--button-sm-py, 4px) var(--button-sm-px, 8px);
+	font-size: var(--button-sm-font-size, 0.75rem);
+	gap: var(--button-sm-gap, 4px);
+}
+
+.btn-md {
+	padding: var(--button-md-py, 8px) var(--button-md-px, 16px);
+	font-size: var(--button-md-font-size, 0.875rem);
+	gap: var(--button-md-gap, 8px);
+}
+
+.btn-lg {
+	padding: var(--button-lg-py, 10px) var(--button-lg-px, 24px);
+	font-size: var(--button-lg-font-size, 1rem);
+	gap: var(--button-lg-gap, 8px);
+}
+
+/* Button Variants */
+.btn-solid {
+	background-color: var(--button-solid-bg, var(--color-brand-primary));
+	color: var(--button-solid-text, var(--color-text-inverse));
+	border: 1px solid var(--button-solid-border, transparent);
+	box-shadow: var(--button-solid-shadow, var(--shadow-sm));
+}
+
+.btn-solid:hover {
+	background-color: var(--button-solid-bg-hover, var(--color-brand-primary-hover));
+	color: var(--button-solid-text-hover, var(--color-text-inverse));
+	border-color: var(--button-solid-border-hover, transparent);
+	box-shadow: var(--button-solid-shadow-hover, var(--shadow-md));
+}
+
+.btn-outline {
+	background-color: var(--button-outline-bg, transparent);
+	color: var(--button-outline-text, var(--color-brand-primary));
+	border: 1px solid var(--button-outline-border, var(--color-brand-primary));
+	box-shadow: var(--button-outline-shadow, none);
+}
+
+.btn-outline:hover {
+	background-color: var(--button-outline-bg-hover, var(--color-brand-primary));
+	color: var(--button-outline-text-hover, var(--color-text-inverse));
+	border-color: var(--button-outline-border-hover, var(--color-brand-primary));
+	box-shadow: var(--button-outline-shadow-hover, var(--shadow-sm));
+}
+
+.btn-ghost {
+	background-color: var(--button-ghost-bg, transparent);
+	color: var(--button-ghost-text, var(--color-text-primary));
+	border: 1px solid var(--button-ghost-border, transparent);
+	box-shadow: var(--button-ghost-shadow, none);
+}
+
+.btn-ghost:hover {
+	background-color: var(--button-ghost-bg-hover, var(--color-ui-background-muted));
+	color: var(--button-ghost-text-hover, var(--color-text-primary));
+	border-color: var(--button-ghost-border-hover, transparent);
+	box-shadow: var(--button-ghost-shadow-hover, none);
+}
+
+.btn-glass {
+	background-color: var(--button-glass-bg, rgba(255, 255, 255, 0.1));
+	color: var(--button-glass-text, var(--color-text-primary));
+	border: 1px solid var(--button-glass-border, rgba(255, 255, 255, 0.2));
+	box-shadow: var(--button-glass-shadow, var(--shadow-lg));
+	backdrop-filter: var(--button-glass-backdrop, blur(12px));
+}
+
+.btn-glass:hover {
+	background-color: var(--button-glass-bg-hover, rgba(255, 255, 255, 0.2));
+	color: var(--button-glass-text-hover, var(--color-text-primary));
+	border-color: var(--button-glass-border-hover, rgba(255, 255, 255, 0.3));
+	box-shadow: var(--button-glass-shadow-hover, var(--shadow-xl));
+}
+
+.btn-soft {
+	background-color: var(--button-soft-bg, var(--color-status-info-bg));
+	color: var(--button-soft-text, var(--color-brand-primary));
+	border: 1px solid var(--button-soft-border, transparent);
+	box-shadow: var(--button-soft-shadow, none);
+}
+
+.btn-soft:hover {
+	background-color: var(--button-soft-bg-hover, var(--color-brand-primary));
+	color: var(--button-soft-text-hover, var(--color-text-inverse));
+	border-color: var(--button-soft-border-hover, transparent);
+	box-shadow: var(--button-soft-shadow-hover, var(--shadow-sm));
+}
