@@ -348,6 +348,8 @@ export const defaultComponentTokens: ComponentTokens = {
 		},
 		radius: "md",
 		transition: { $value: "all 150ms ease", $type: "transition" },
+		primaryVariant: "solid",
+		secondaryVariant: "outline",
 	},
 };
 

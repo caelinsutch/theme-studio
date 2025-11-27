@@ -178,71 +178,154 @@ export function generateCSSVariables(state: ThemeState): string {
 	}
 
 	// Component tokens (with fallbacks for old persisted state)
-	const components = state.semantic?.components;
-	if (components?.button) {
-		const button = components.button;
+	const defaultButton = {
+		radius: "md",
+		transition: { $value: "all 150ms ease" },
+		variants: {
+			solid: {
+				background: { $value: "{color.brand.primary}" },
+				backgroundHover: { $value: "{color.brand.primary.hover}" },
+				border: { $value: "transparent" },
+				borderHover: { $value: "transparent" },
+				text: { $value: "{color.text.inverse}" },
+				textHover: { $value: "{color.text.inverse}" },
+				shadow: { $value: "{shadow.sm}" },
+				shadowHover: { $value: "{shadow.md}" },
+			},
+			outline: {
+				background: { $value: "transparent" },
+				backgroundHover: { $value: "{color.brand.primary}" },
+				border: { $value: "{color.brand.primary}" },
+				borderHover: { $value: "{color.brand.primary}" },
+				text: { $value: "{color.brand.primary}" },
+				textHover: { $value: "{color.text.inverse}" },
+				shadow: { $value: "none" },
+				shadowHover: { $value: "{shadow.sm}" },
+			},
+			ghost: {
+				background: { $value: "transparent" },
+				backgroundHover: { $value: "{color.ui.background.muted}" },
+				border: { $value: "transparent" },
+				borderHover: { $value: "transparent" },
+				text: { $value: "{color.text.primary}" },
+				textHover: { $value: "{color.text.primary}" },
+				shadow: { $value: "none" },
+				shadowHover: { $value: "none" },
+			},
+			glass: {
+				background: { $value: "rgba(255, 255, 255, 0.1)" },
+				backgroundHover: { $value: "rgba(255, 255, 255, 0.2)" },
+				border: { $value: "rgba(255, 255, 255, 0.2)" },
+				borderHover: { $value: "rgba(255, 255, 255, 0.3)" },
+				text: { $value: "{color.text.primary}" },
+				textHover: { $value: "{color.text.primary}" },
+				shadow: { $value: "{shadow.lg}" },
+				shadowHover: { $value: "{shadow.xl}" },
+				backdropFilter: { $value: "blur(12px)" },
+			},
+			soft: {
+				background: { $value: "{color.status.info.bg}" },
+				backgroundHover: { $value: "{color.brand.primary}" },
+				border: { $value: "transparent" },
+				borderHover: { $value: "transparent" },
+				text: { $value: "{color.brand.primary}" },
+				textHover: { $value: "{color.text.inverse}" },
+				shadow: { $value: "none" },
+				shadowHover: { $value: "{shadow.sm}" },
+			},
+		},
+		sizes: {
+			sm: { paddingX: { $value: "8px" }, paddingY: { $value: "4px" }, fontSize: { $value: "0.75rem" }, gap: { $value: "4px" } },
+			md: { paddingX: { $value: "16px" }, paddingY: { $value: "8px" }, fontSize: { $value: "0.875rem" }, gap: { $value: "8px" } },
+			lg: { paddingX: { $value: "24px" }, paddingY: { $value: "10px" }, fontSize: { $value: "1rem" }, gap: { $value: "8px" } },
+		},
+	};
 
-		// Button radius
-		const radiusMap: Record<string, string> = {
-			none: "0",
-			sm: "var(--radius-sm)",
-			md: "var(--radius-md)",
-			lg: "var(--radius-lg)",
-			full: "9999px",
-		};
-		lines.push(`--button-radius: ${radiusMap[button.radius] || radiusMap.md};`);
+	const button = state.semantic?.components?.button || defaultButton;
 
-		// Button transition
-		if (button.transition) {
-			lines.push(`--button-transition: ${button.transition.$value};`);
+	// Button radius
+	const radiusMap: Record<string, string> = {
+		none: "0",
+		sm: "var(--radius-sm)",
+		md: "var(--radius-md)",
+		lg: "var(--radius-lg)",
+		full: "9999px",
+	};
+	lines.push(`--button-radius: ${radiusMap[button.radius] || radiusMap.md};`);
+
+	// Button transition
+	lines.push(`--button-transition: ${button.transition?.$value || "all 150ms ease"};`);
+
+	// Helper to resolve token references
+	const resolveValue = (token: { $value: string } | undefined, fallback: string): string => {
+		if (!token) return fallback;
+		const value = token.$value;
+		if (value.startsWith("{") && value.endsWith("}")) {
+			const ref = value.slice(1, -1).replace(/\./g, "-");
+			return `var(--${ref})`;
 		}
+		return value;
+	};
 
-		// Button variant tokens
-		for (const [variantName, variantTokens] of Object.entries(button.variants)) {
-			const prefix = `--button-${variantName}`;
+	// Button variant tokens
+	const variants = { ...defaultButton.variants, ...button.variants };
+	for (const [variantName, variantTokens] of Object.entries(variants)) {
+		const prefix = `--button-${variantName}`;
+		const defaultVariant = defaultButton.variants[variantName as keyof typeof defaultButton.variants];
 
-			const resolveValue = (token: { $value: string } | undefined): string => {
-				if (!token) return "transparent";
-				const value = token.$value;
-				if (value.startsWith("{") && value.endsWith("}")) {
-					const ref = value.slice(1, -1).replace(/\./g, "-");
-					return `var(--${ref})`;
-				}
-				return value;
-			};
-
-			lines.push(`${prefix}-bg: ${resolveValue(variantTokens.background)};`);
-			lines.push(`${prefix}-bg-hover: ${resolveValue(variantTokens.backgroundHover)};`);
-			lines.push(`${prefix}-border: ${resolveValue(variantTokens.border)};`);
-			lines.push(`${prefix}-border-hover: ${resolveValue(variantTokens.borderHover)};`);
-			lines.push(`${prefix}-text: ${resolveValue(variantTokens.text)};`);
-			lines.push(`${prefix}-text-hover: ${resolveValue(variantTokens.textHover)};`);
-			lines.push(`${prefix}-shadow: ${resolveValue(variantTokens.shadow)};`);
-			lines.push(`${prefix}-shadow-hover: ${resolveValue(variantTokens.shadowHover)};`);
-			if (variantTokens.backdropFilter) {
-				lines.push(`${prefix}-backdrop: ${variantTokens.backdropFilter.$value};`);
-			}
+		lines.push(`${prefix}-bg: ${resolveValue(variantTokens.background, resolveValue(defaultVariant?.background, "transparent"))};`);
+		lines.push(`${prefix}-bg-hover: ${resolveValue(variantTokens.backgroundHover, resolveValue(defaultVariant?.backgroundHover, "transparent"))};`);
+		lines.push(`${prefix}-border: ${resolveValue(variantTokens.border, resolveValue(defaultVariant?.border, "transparent"))};`);
+		lines.push(`${prefix}-border-hover: ${resolveValue(variantTokens.borderHover, resolveValue(defaultVariant?.borderHover, "transparent"))};`);
+		lines.push(`${prefix}-text: ${resolveValue(variantTokens.text, resolveValue(defaultVariant?.text, "inherit"))};`);
+		lines.push(`${prefix}-text-hover: ${resolveValue(variantTokens.textHover, resolveValue(defaultVariant?.textHover, "inherit"))};`);
+		lines.push(`${prefix}-shadow: ${resolveValue(variantTokens.shadow, resolveValue(defaultVariant?.shadow, "none"))};`);
+		lines.push(`${prefix}-shadow-hover: ${resolveValue(variantTokens.shadowHover, resolveValue(defaultVariant?.shadowHover, "none"))};`);
+		if (variantTokens.backdropFilter || defaultVariant?.backdropFilter) {
+			lines.push(`${prefix}-backdrop: ${variantTokens.backdropFilter?.$value || defaultVariant?.backdropFilter?.$value || "none"};`);
 		}
+	}
 
-		// Button size tokens
-		for (const [sizeName, sizeTokens] of Object.entries(button.sizes)) {
-			const prefix = `--button-${sizeName}`;
+	// Button size tokens
+	const sizes = { ...defaultButton.sizes, ...button.sizes };
+	for (const [sizeName, sizeTokens] of Object.entries(sizes)) {
+		const prefix = `--button-${sizeName}`;
+		const defaultSize = defaultButton.sizes[sizeName as keyof typeof defaultButton.sizes];
 
-			const resolveValue = (token: { $value: string } | undefined): string => {
-				if (!token) return "0";
-				const value = token.$value;
-				if (value.startsWith("{") && value.endsWith("}")) {
-					const ref = value.slice(1, -1).replace(/\./g, "-");
-					return `var(--${ref})`;
-				}
-				return value;
-			};
+		lines.push(`${prefix}-px: ${resolveValue(sizeTokens.paddingX, defaultSize?.paddingX?.$value || "16px")};`);
+		lines.push(`${prefix}-py: ${resolveValue(sizeTokens.paddingY, defaultSize?.paddingY?.$value || "8px")};`);
+		lines.push(`${prefix}-font-size: ${resolveValue(sizeTokens.fontSize, defaultSize?.fontSize?.$value || "0.875rem")};`);
+		lines.push(`${prefix}-gap: ${resolveValue(sizeTokens.gap, defaultSize?.gap?.$value || "8px")};`);
+	}
 
-			lines.push(`${prefix}-px: ${resolveValue(sizeTokens.paddingX)};`);
-			lines.push(`${prefix}-py: ${resolveValue(sizeTokens.paddingY)};`);
-			lines.push(`${prefix}-font-size: ${resolveValue(sizeTokens.fontSize)};`);
-			lines.push(`${prefix}-gap: ${resolveValue(sizeTokens.gap)};`);
-		}
+	// Primary and secondary button variant mappings
+	const primaryVariant = button.primaryVariant || "solid";
+	const secondaryVariant = button.secondaryVariant || "outline";
+
+	// Map primary button to selected variant
+	lines.push(`--button-primary-bg: var(--button-${primaryVariant}-bg);`);
+	lines.push(`--button-primary-bg-hover: var(--button-${primaryVariant}-bg-hover);`);
+	lines.push(`--button-primary-border: var(--button-${primaryVariant}-border);`);
+	lines.push(`--button-primary-border-hover: var(--button-${primaryVariant}-border-hover);`);
+	lines.push(`--button-primary-text: var(--button-${primaryVariant}-text);`);
+	lines.push(`--button-primary-text-hover: var(--button-${primaryVariant}-text-hover);`);
+	lines.push(`--button-primary-shadow: var(--button-${primaryVariant}-shadow);`);
+	lines.push(`--button-primary-shadow-hover: var(--button-${primaryVariant}-shadow-hover);`);
+	if (primaryVariant === "glass") {
+		lines.push(`--button-primary-backdrop: var(--button-glass-backdrop);`);
+	}
+
+	// Map secondary button to selected variant
+	lines.push(`--button-secondary-bg: var(--button-${secondaryVariant}-bg);`);
+	lines.push(`--button-secondary-bg-hover: var(--button-${secondaryVariant}-bg-hover);`);
+	lines.push(`--button-secondary-border: var(--button-${secondaryVariant}-border);`);
+	lines.push(`--button-secondary-border-hover: var(--button-${secondaryVariant}-border-hover);`);
+	lines.push(`--button-secondary-text: var(--button-${secondaryVariant}-text);`);
+	lines.push(`--button-secondary-text-hover: var(--button-${secondaryVariant}-text-hover);`);
+	lines.push(`--button-secondary-shadow: var(--button-${secondaryVariant}-shadow);`);
+	lines.push(`--button-secondary-shadow-hover: var(--button-${secondaryVariant}-shadow-hover);`);
+	if (secondaryVariant === "glass") {
+		lines.push(`--button-secondary-backdrop: var(--button-glass-backdrop);`);
 	}
 
 	return `:root {\n  ${lines.join("\n  ")}\n}`;

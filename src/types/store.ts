@@ -54,6 +54,9 @@ export interface ComponentTokens {
 		sizes: Record<ButtonSize, ButtonSizeTokens>;
 		radius: ButtonRadius;
 		transition: DesignToken<string>;
+		// Which variant to use for primary/secondary buttons site-wide
+		primaryVariant: ButtonVariant;
+		secondaryVariant: ButtonVariant;
 	};
 }
 
@@ -299,6 +302,8 @@ export interface ThemeActions {
 	setButtonSize: (size: ButtonSize, tokens: Partial<ButtonSizeTokens>) => void;
 	setButtonRadius: (radius: ButtonRadius) => void;
 	setActiveButtonVariant: (variant: ButtonVariant) => void;
+	setPrimaryButtonVariant: (variant: ButtonVariant) => void;
+	setSecondaryButtonVariant: (variant: ButtonVariant) => void;
 
 	// Effects actions
 	setBorderRadius: (size: keyof PrimitiveEffects["borderRadius"], value: string) => void;

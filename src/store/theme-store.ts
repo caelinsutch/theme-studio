@@ -248,66 +248,116 @@ export const useThemeStore = create<ThemeStore>()(
 
 			// Component actions
 			setButtonVariant: (variant: ButtonVariant, tokens: Partial<ButtonVariantTokens>) => {
-				set((state) => ({
-					semantic: {
-						...state.semantic,
-						components: {
-							...state.semantic.components,
-							button: {
-								...state.semantic.components.button,
-								variants: {
-									...state.semantic.components.button.variants,
-									[variant]: {
-										...state.semantic.components.button.variants[variant],
-										...tokens,
+				set((state) => {
+					const components = state.semantic.components || defaultThemeState.semantic.components;
+					const button = components?.button || defaultThemeState.semantic.components.button;
+					return {
+						semantic: {
+							...state.semantic,
+							components: {
+								...components,
+								button: {
+									...button,
+									variants: {
+										...button.variants,
+										[variant]: {
+											...button.variants[variant],
+											...tokens,
+										},
 									},
 								},
 							},
 						},
-					},
-				}));
+					};
+				});
 			},
 
 			setButtonSize: (size: ButtonSize, tokens: Partial<ButtonSizeTokens>) => {
-				set((state) => ({
-					semantic: {
-						...state.semantic,
-						components: {
-							...state.semantic.components,
-							button: {
-								...state.semantic.components.button,
-								sizes: {
-									...state.semantic.components.button.sizes,
-									[size]: {
-										...state.semantic.components.button.sizes[size],
-										...tokens,
+				set((state) => {
+					const components = state.semantic.components || defaultThemeState.semantic.components;
+					const button = components?.button || defaultThemeState.semantic.components.button;
+					return {
+						semantic: {
+							...state.semantic,
+							components: {
+								...components,
+								button: {
+									...button,
+									sizes: {
+										...button.sizes,
+										[size]: {
+											...button.sizes[size],
+											...tokens,
+										},
 									},
 								},
 							},
 						},
-					},
-				}));
+					};
+				});
 			},
 
 			setButtonRadius: (radius: ButtonRadius) => {
-				set((state) => ({
-					semantic: {
-						...state.semantic,
-						components: {
-							...state.semantic.components,
-							button: {
-								...state.semantic.components.button,
-								radius,
+				set((state) => {
+					const components = state.semantic.components || defaultThemeState.semantic.components;
+					const button = components?.button || defaultThemeState.semantic.components.button;
+					return {
+						semantic: {
+							...state.semantic,
+							components: {
+								...components,
+								button: {
+									...button,
+									radius,
+								},
 							},
 						},
-					},
-				}));
+					};
+				});
 			},
 
 			setActiveButtonVariant: (variant: ButtonVariant) => {
 				set((state) => ({
-					ui: { ...state.ui, activeButtonVariant: variant },
+					ui: { ...state.ui, activeButtonVariant: variant || "solid" },
 				}));
+			},
+
+			setPrimaryButtonVariant: (variant: ButtonVariant) => {
+				set((state) => {
+					const components = state.semantic.components || defaultThemeState.semantic.components;
+					const button = components?.button || defaultThemeState.semantic.components.button;
+					return {
+						semantic: {
+							...state.semantic,
+							components: {
+								...components,
+								button: {
+									...button,
+									primaryVariant: variant,
+								},
+							},
+						},
+					};
+				});
+			},
+
+			setSecondaryButtonVariant: (variant: ButtonVariant) => {
+				set((state) => {
+					const components = state.semantic.components || defaultThemeState.semantic.components;
+					const button = components?.button || defaultThemeState.semantic.components.button;
+					return {
+						semantic: {
+							...state.semantic,
+							components: {
+								...components,
+								button: {
+									...button,
+									secondaryVariant: variant,
+								},
+							},
+						},
+					};
+				});
 			},
 
 			// Effects actions

@@ -72,7 +72,7 @@ export function SaaSLandingTemplate() {
 					<a href="#" className="text-ui text-text-link font-ui">
 						Sign in
 					</a>
-					<button className="px-ui-md py-ui-sm text-ui font-medium bg-brand-primary text-text-inverse rounded-md transition-colors font-ui">
+					<button className="btn btn-sm btn-primary font-ui">
 						Get Started
 					</button>
 				</div>
@@ -94,10 +94,10 @@ export function SaaSLandingTemplate() {
 						Start free and grow with us.
 					</p>
 					<div className="flex flex-wrap items-center justify-center gap-ui-md">
-						<button className="px-ui-lg py-ui-sm font-medium bg-brand-primary text-text-inverse rounded-md shadow-md transition-all font-ui">
+						<button className="btn btn-lg btn-primary font-ui">
 							Start for free
 						</button>
-						<button className="px-ui-lg py-ui-sm font-medium border border-ui-border text-text-primary rounded-md bg-transparent transition-all font-ui">
+						<button className="btn btn-lg btn-secondary font-ui">
 							View demo
 						</button>
 					</div>
@@ -184,10 +184,8 @@ export function SaaSLandingTemplate() {
 									))}
 								</ul>
 								<button
-									className={`w-full py-ui-sm font-medium rounded-md transition-all font-ui ${
-										plan.highlighted
-											? "bg-brand-primary text-text-inverse"
-											: "bg-transparent text-brand-primary border border-brand-primary"
+									className={`btn btn-md w-full font-ui ${
+										plan.highlighted ? "btn-primary" : "btn-secondary"
 									}`}
 								>
 									Get started
@@ -207,7 +205,7 @@ export function SaaSLandingTemplate() {
 					<p className="mb-ui-xl text-body-lg text-text-inverse opacity-90 font-body">
 						Join thousands of teams already using our platform
 					</p>
-					<button className="px-ui-xl py-ui-sm font-medium bg-white text-brand-primary rounded-md transition-all font-ui">
+					<button className="btn btn-lg btn-secondary font-ui">
 						Start your free trial
 					</button>
 				</div>

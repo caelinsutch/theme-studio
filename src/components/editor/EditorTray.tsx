@@ -1,8 +1,10 @@
 "use client";
 
-import { ChevronUp, ChevronDown, RotateCcw, Download } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ChevronUp, ChevronDown, RotateCcw, Download, FileCode, FileJson } from "lucide-react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { useThemeStore } from "@/store/theme-store";
+import { downloadCSS, downloadDesignTokens } from "@/lib/export-theme";
 import { ColorPanel } from "./panels/ColorPanel";
 import { TypographyPanel } from "./panels/TypographyPanel";
 import { SpacingPanel } from "./panels/SpacingPanel";
@@ -16,6 +18,33 @@ export function EditorTray() {
 	const toggleTray = useThemeStore((s) => s.toggleTray);
 	const setActiveTab = useThemeStore((s) => s.setActiveTab);
 	const resetToDefaults = useThemeStore((s) => s.resetToDefaults);
+
+	const [exportMenuOpen, setExportMenuOpen] = useState(false);
+	const exportMenuRef = useRef<HTMLDivElement>(null);
+
+	// Get full state for export
+	const getState = useThemeStore.getState;
+
+	// Close menu when clicking outside
+	useEffect(() => {
+		function handleClickOutside(event: MouseEvent) {
+			if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node)) {
+				setExportMenuOpen(false);
+			}
+		}
+		document.addEventListener("mousedown", handleClickOutside);
+		return () => document.removeEventListener("mousedown", handleClickOutside);
+	}, []);
+
+	const handleExportCSS = () => {
+		downloadCSS(getState());
+		setExportMenuOpen(false);
+	};
+
+	const handleExportTokens = () => {
+		downloadDesignTokens(getState());
+		setExportMenuOpen(false);
+	};
 
 	return (
 		<div
@@ -78,16 +107,55 @@ export function EditorTray() {
 							<RotateCcw size={14} />
 							Reset
 						</button>
-						<button
-							className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md transition-colors"
-							style={{
-								backgroundColor: "var(--color-brand-primary)",
-								color: "var(--color-text-inverse)",
-							}}
-						>
-							<Download size={14} />
-							Export
-						</button>
+						<div className="relative" ref={exportMenuRef}>
+							<button
+								onClick={() => setExportMenuOpen(!exportMenuOpen)}
+								className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md transition-colors"
+								style={{
+									backgroundColor: "var(--color-brand-primary)",
+									color: "var(--color-text-inverse)",
+								}}
+							>
+								<Download size={14} />
+								Export
+							</button>
+							{exportMenuOpen && (
+								<div
+									className="absolute right-0 bottom-full mb-2 w-48 rounded-lg border shadow-lg overflow-hidden"
+									style={{
+										backgroundColor: "var(--color-ui-surface)",
+										borderColor: "var(--color-ui-border)",
+									}}
+								>
+									<button
+										onClick={handleExportCSS}
+										className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-left transition-colors hover:bg-black/5"
+										style={{ color: "var(--color-text-primary)" }}
+									>
+										<FileCode size={16} style={{ color: "var(--color-text-secondary)" }} />
+										<div>
+											<div className="font-medium">CSS Variables</div>
+											<div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>
+												theme-variables.css
+											</div>
+										</div>
+									</button>
+									<button
+										onClick={handleExportTokens}
+										className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-left transition-colors hover:bg-black/5 border-t"
+										style={{ color: "var(--color-text-primary)", borderColor: "var(--color-ui-border)" }}
+									>
+										<FileJson size={16} style={{ color: "var(--color-text-secondary)" }} />
+										<div>
+											<div className="font-medium">Design Tokens</div>
+											<div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>
+												design-tokens.json
+											</div>
+										</div>
+									</button>
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
 

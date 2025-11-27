@@ -401,3 +401,34 @@ body {
 	border-color: var(--button-soft-border-hover, transparent);
 	box-shadow: var(--button-soft-shadow-hover, var(--shadow-sm));
 }
+
+/* Semantic button variants - these map to the selected variant style */
+.btn-primary {
+	background-color: var(--button-primary-bg);
+	color: var(--button-primary-text);
+	border: 1px solid var(--button-primary-border);
+	box-shadow: var(--button-primary-shadow);
+	backdrop-filter: var(--button-primary-backdrop, none);
+}
+
+.btn-primary:hover {
+	background-color: var(--button-primary-bg-hover);
+	color: var(--button-primary-text-hover);
+	border-color: var(--button-primary-border-hover);
+	box-shadow: var(--button-primary-shadow-hover);
+}
+
+.btn-secondary {
+	background-color: var(--button-secondary-bg);
+	color: var(--button-secondary-text);
+	border: 1px solid var(--button-secondary-border);
+	box-shadow: var(--button-secondary-shadow);
+	backdrop-filter: var(--button-secondary-backdrop, none);
+}
+
+.btn-secondary:hover {
+	background-color: var(--button-secondary-bg-hover);
+	color: var(--button-secondary-text-hover);
+	border-color: var(--button-secondary-border-hover);
+	box-shadow: var(--button-secondary-shadow-hover);
+}
